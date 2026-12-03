@@ -49,7 +49,7 @@ class AboutInfoPageFragment() : Fragment(R.layout.fragment_about_info_page) {
             dec3.text = InfoCenter.replaceName(context, R.string.about_dec3)
 
             githubButton.setOnClickListener { ZHTools.openLink(requireActivity(), "https://discord.com/users/893179396079357963") }
-            licenseButton.setOnClickListener { ZHTools.openLink(requireActivity(), "https://www.gnu.org/licenses/gpl-3.0.html") }
+            licenseButton.setOnClickListener { ZHTools.openLink(requireActivity(), "https://discord.gg/EPAd7ba92q") }
 
             val aboutAdapter = AboutRecyclerAdapter(this@AboutInfoPageFragment.mAboutData)
             aboutRecycler.apply {
@@ -75,20 +75,20 @@ class AboutInfoPageFragment() : Fragment(R.layout.fragment_about_info_page) {
         mAboutData.add(
             AboutItemBean(
                 resources.getDrawable(R.drawable.ic_pojav_full, requireContext().theme),
-                "PojavLauncherTeam",
+                "VIRUS",
                 getString(R.string.about_PojavLauncher_desc),
-                AboutItemButtonBean(requireActivity(), "Github", "https://github.com/PojavLauncherTeam/PojavLauncher")
+                AboutItemButtonBean(requireActivity(), "VIRUS", "https://discord.gg/Hng7qpsXW6")
             )
         )
         mAboutData.add(
             AboutItemBean(
                 resources.getDrawable(R.drawable.image_about_movtery, requireContext().theme),
-                "墨北MovTery",
+                "VitrexMC",
                 getString(R.string.about_MovTery_desc),
                 AboutItemButtonBean(
                     requireActivity(),
                     getString(R.string.about_access_space),
-                    "https://space.bilibili.com/2008204513"
+                    "https://discord.gg/EPAd7ba92q"
                 )
             )
         )
