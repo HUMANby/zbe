@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Hyper dimens that modified does not define -->
+    <dimen name="text_handle_min_size">40dp</dimen>
+    <dimen name="activity_horizontal_margin">16dp</dimen>
+    <dimen name="activity_vertical_margin">16dp</dimen>
+    <dimen name="padding_tiny">@dimen/_1sdp</dimen>
+    <dimen name="padding_extra_extra_large">@dimen/_32sdp</dimen>
+    <dimen name="empty_icon_width">60dp</dimen>
+    <dimen name="empty_icon_height">60dp</dimen>
+    <dimen name="navigation_header_height">160dp</dimen>
+    <dimen name="navigation_item_height">48dp</dimen>
+    <dimen name="navigation_item_icon_size">24dp</dimen>
+    <dimen name="fragment_padding_medium">@dimen/_10sdp</dimen>
+    <dimen name="profile_editor_image_padding">@dimen/padding_small</dimen>
+</resources>

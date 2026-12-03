@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Hyper tokens (night) ===== -->
+    <color name="minebutton_color">#FFFFFF</color>
+    <color name="minebutton_text_color">#000000</color>
+    <color name="background_app">#0D0D0D</color>
+    <color name="background_overlay">#202020</color>
+    <color name="background_status_bar">#121212</color>
+    <color name="background_bottom_bar">#121212</color>
+    <color name="divider">@color/background_overlay</color>
+    <color name="primary_text">#FFFFFF</color>
+    <color name="secondary_text">#8A8A8A</color>
+    <color name="icon_outline_color">#FFFFFF</color>
+    <color name="edit_text_background">#131313</color>
+    <color name="warning">#FF5252</color>
+    <color name="control_button_color">#26C4C4C4</color>
+    <color name="control_button_pressed_color">#66000000</color>
+
+    <!-- ===== modified names, Hyper values ===== -->
+    <color name="black_or_white">@color/primary_text</color>
+
+    <color name="background_app_error">#1A0000</color>
+    <color name="background_menu_top">@color/background_status_bar</color>
+    <color name="background_menu_top_error">#330000</color>
+    <color name="background_menu_element">#2B2B2B</color>
+    <color name="background_ripple_effect">#FFFFFF</color>
+
+    <color name="button_background">#2B2B2B</color>
+    <color name="button_background_selected">#333333</color>
+    <color name="dialog_background">#2B2B2B</color>
+
+    <color name="menu_bar">#212121</color>
+    <color name="menu_bar_text">@color/primary_text</color>
+    <color name="menu_overlay">#F2212121</color>
+    <color name="menu_progress">@color/minebutton_color</color>
+
+    <color name="background_item">#212121</color>
+    <color name="background_item_selected">#2B2B2B</color>
+    <color name="background_item_disabled">#1A1A1A</color>
+    <color name="background_sponsor_intermediate">#212121</color>
+    <color name="background_sponsor_advanced">#333333</color>
+
+    <color name="edit_box_fill">@color/edit_text_background</color>
+    <color name="edit_box_fill_selected">#1A1A1A</color>
+
+    <color name="mod_category_fill">@color/background_overlay</color>
+    <color name="text_background_fill">@color/background_overlay</color>
+
+    <color name="settings_category">@color/primary_text</color>
+    <color name="favorite_color">@color/primary_text</color>
+    <color name="icon_color">@color/primary_text</color>
+    <color name="progress_wave">#BFE9FF</color>
+    <color name="progress_wave_track">#33BFE9FF</color>
+</resources>
