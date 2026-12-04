@@ -87,7 +87,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginVertical="@dimen/_8sdp"
                     android:layout_marginEnd="@dimen/_8sdp"
-                    android:text="GPL v3"
+                    android:text="Discord"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/dec3"
