@@ -5,6 +5,8 @@ local.properties
 .idea/
 .vs/
 /curseforge_key.txt
+/ZalithLauncher/movtery-key.jks
+/ZalithLauncher/*.jks
 /ZalithLauncher/.cxx/
 /ZalithLauncher/src/main/assets/components/lwjgl3/
 /ZalithLauncher/release/
