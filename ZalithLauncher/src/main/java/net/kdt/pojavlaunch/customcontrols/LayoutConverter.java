@@ -20,6 +20,13 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
 public class LayoutConverter {
+
+    /** أول إصدار يُقرأ مباشرة عبر Gson بدون تحويل (الصيغة الحديثة) */
+    public static final int FIRST_MODERN_VERSION = 8;
+
+    /** أحدث إصدار يدعمه المحوّل. عند إضافة إصدار جديد: ارفع هذا الرقم وأضف case في upgradeStep */
+    public static final int LATEST_VERSION = 12;
+
     public static CustomControls loadAndConvertIfNecessary(Context ctx, String jsonPath) throws IOException, JsonSyntaxException {
 
         String jsonLayoutData = cleanJson(Tools.read(jsonPath));
@@ -77,14 +84,14 @@ public class LayoutConverter {
         if (!layoutJobj.has("version") && looksLikeModernLayout(layoutJobj)) {
             // A modern layout whose "version" key was lost (hand-edited / truncated by a share app).
             // Treating it as v1 would wipe every button, so treat it as the current version instead.
-            layoutJobj.put("version", 8);
+            layoutJobj.put("version", LATEST_VERSION);
         }
         if (!layoutJobj.has("version")) { //v1 layout
             CustomControls layout = LayoutConverter.convertV1Layout(layoutJobj);
             if (jsonPath != null) layout.save(jsonPath);
             return layout;
         } else {
-            int version = layoutJobj.optInt("version", 8);
+            int version = layoutJobj.optInt("version", LATEST_VERSION);
             if (version == 2) {
                 CustomControls layout = LayoutConverter.convertV2Layout(layoutJobj);
                 if (jsonPath != null) layout.save(jsonPath);
@@ -94,18 +101,68 @@ public class LayoutConverter {
                 return LayoutConverter.convertV3_4Layout(layoutJobj);
             }
             if (version == 6 || version == 7) {
-                return convertV6_7Layout(layoutJobj);
+                // v6/7 -> v8 ثم الترقية حتى آخر إصدار
+                return upgradeToLatest(convertV6_7Layout(layoutJobj));
             }
-            if (version == 8) {
-                return Tools.GLOBAL_GSON.fromJson(jsonLayoutData, CustomControls.class);
+            if (version >= FIRST_MODERN_VERSION && version <= LATEST_VERSION) {
+                // v8, v9, v10, v11, v12 ... كلها تُقرأ عبر Gson ثم تُرقّى للإصدار الأحدث
+                CustomControls layout = Tools.GLOBAL_GSON.fromJson(jsonLayoutData, CustomControls.class);
+                return upgradeToLatest(layout);
             }
             if (showError) {
-                IOException ioException = new IOException();
+                IOException ioException = new IOException("Unsupported layout version: " + version
+                        + " (max supported: " + LATEST_VERSION + ")");
                 Tools.showError(ctx, ctx.getString(R.string.controls_unsupported_layout_version), ioException);
             }
             return null;
         }
     }
+
+    /**
+     * Upgrades a modern layout (v8+) step by step until it reaches {@link #LATEST_VERSION}.
+     */
+    private static CustomControls upgradeToLatest(CustomControls layout) {
+        if (layout == null) return null;
+        if (layout.version < FIRST_MODERN_VERSION) layout.version = FIRST_MODERN_VERSION;
+        while (layout.version < LATEST_VERSION) {
+            upgradeStep(layout, layout.version);
+            layout.version++;
+        }
+        return layout;
+    }
+
+    /**
+     * Applies the migration from {@code fromVersion} to {@code fromVersion + 1}.
+     * The version number itself is bumped by the caller.
+     * Add any real data migration for a new version inside its case.
+     */
+    private static void upgradeStep(CustomControls layout, int fromVersion) {
+        switch (fromVersion) {
+            case 8:  // v8 -> v9
+                convertV8_9Layout(layout);
+                break;
+            case 9:  // v9 -> v10
+                convertV9_10Layout(layout);
+                break;
+            case 10: // v10 -> v11
+                convertV10_11Layout(layout);
+                break;
+            case 11: // v11 -> v12
+                convertV11_12Layout(layout);
+                break;
+            default:
+                break;
+        }
+    }
+
+    // الصيغة لم تتغير هيكلياً، لذلك لا يوجد تحويل بيانات فعلي. ضع منطق التحويل هنا إذا تغيّرت الحقول.
+    private static void convertV8_9Layout(CustomControls layout) { /* no data changes */ }
+
+    private static void convertV9_10Layout(CustomControls layout) { /* no data changes */ }
+
+    private static void convertV10_11Layout(CustomControls layout) { /* no data changes */ }
+
+    private static void convertV11_12Layout(CustomControls layout) { /* no data changes */ }
 
     /**
      * Normalize the layout to v8 from v6/7. An issue from the joystick height and position has to be fixed.
