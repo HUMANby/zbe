@@ -169,7 +169,7 @@ class VersionConfig(private var versionPath: File) : Parcelable {
         @JvmStatic
         fun parseConfig(versionPath: File): VersionConfig {
             //兼容旧版本的版本隔离文件（识别并保存为新版本后，旧的版本隔离文件将被删除）
-            val oldConfigFile = File(getZalithVersionPath(versionPath), "ZalithVersion.cfg")
+            val oldConfigFile = File(getZalithVersionPath(versionPath), "VirusVersion.json")
             val configFile = File(getZalithVersionPath(versionPath), "VersionConfig.json")
 
             return runCatching getConfig@{
