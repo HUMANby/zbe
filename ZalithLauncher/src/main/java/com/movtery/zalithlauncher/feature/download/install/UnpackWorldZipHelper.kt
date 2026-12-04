@@ -40,7 +40,9 @@ class UnpackWorldZipHelper {
                     return null
                 }
                 val path = levelDatEntry.name
-                val levelPath = path.substringBeforeLast("/")
+                // إذا لم يوجد "/" (أي level.dat في جذر الأرشيف)، نرجع "" بدل اسم الملف كامل
+                // هذا هو سبب فشل تنزيل العوالم التي لا تحتوي على مجلد فرعي
+                val levelPath = path.substringBeforeLast("/", "")
                 return levelPath
             }
         }
