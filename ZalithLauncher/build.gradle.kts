@@ -58,9 +58,9 @@ android {
     signingConfigs {
         create("releaseBuild") {
             val pwd = System.getenv("MOVTERY_KEYSTORE_PASSWORD")
-            storeFile = file("movtery-key.jks")
+            storeFile = file("virus-release-key.jks")
             storePassword = pwd
-            keyAlias = "mtp"
+            keyAlias = "virus"
             keyPassword = pwd
         }
         create("customDebug") {
